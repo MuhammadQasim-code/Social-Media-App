@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Feed</title>
+    <link href="../src/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 min-h-screen font-sans">
+
+<!--Header-->
+<header class="bg-white shadow-lg rounded-xl p-4 m-4 sticky top-0 z-50">
+    <nav class="flex justify-between items-center">
+
+        <div class="flex items-center gap-6">
+            <img src="../assets/images/download.jpg" 
+                 alt="Logo" 
+                 class="w-12 h-12 rounded-full shadow">
+
+            <ul class="flex gap-8 text-gray-700 font-semibold text-lg">
+                <li class="hover:text-blue-600 cursor-pointer transition">Home</li>
+                <li onclick="window.location.href='profile/index.html'" class="cursor-pointer">Profile</li>
+            </ul>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div id="welcomeUser" class="text-gray-800 font-semibold"></div>
+
+            <input type="text" id="searchPost" placeholder="Search posts..."
+                class="p-2 w-48 lg:w-60 rounded-lg border border-gray-300 focus:outline-none
+                       focus:ring-2 focus:ring-blue-500 transition shadow-sm">
+        </div>
+
+        <button onclick="logout()" 
+            class="bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 
+                   transition shadow-md">
+            Logout
+        </button>
+
+    </nav>
+</header>
+
+
+<!--Body-->
+<main class="max-w-3xl mx-auto px-4">
+
+    <h1 class="text-4xl font-extrabold text-gray-900 mb-8 text-center">Feed</h1>
+
+    <section class="bg-white p-6 rounded-xl shadow-md mb-10 border border-gray-200">
+
+        <textarea id="postContent"
+            class="w-full p-4 rounded-lg border border-gray-300 focus:outline-none 
+                   focus:ring-2 focus:ring-blue-500 mb-4 resize-none shadow-sm"
+            placeholder="What's on your mind?"
+            rows="3"></textarea>
+
+        <input type="text" id="postImage"
+            class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none 
+                   focus:ring-2 focus:ring-blue-500 mb-4 shadow-sm"
+            placeholder="Image URL (optional)">
+
+        <button onclick="addPost()"
+            class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600
+                   transition font-semibold w-full shadow">
+            Post
+        </button>
+
+    </section>
+
+
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Posts</h2>
+
+        <select id="filterPosts" 
+            class="border px-3 py-2 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2
+                   focus:ring-blue-500 text-gray-700 font-medium">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="liked">Most Liked</option>
+        </select>
+    </div>
+
+    <div id="postContainer" class="space-y-6">
+    </div>
+
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
